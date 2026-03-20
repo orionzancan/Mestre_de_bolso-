@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the application",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user's unique ID" },
+        "email": { "type": "string", "format": "email", "description": "The user's email address" },
+        "displayName": { "type": "string", "description": "The user's display name" },
+        "photoURL": { "type": "string", "description": "The user's profile photo URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was created" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "A story created by a user",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "The ID of the user who owns this story" },
+        "title": { "type": "string", "description": "The title of the story" },
+        "description": { "type": "string", "description": "A brief description of the story" },
+        "coverImage": { "type": "string", "description": "URL to the cover image" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the story was created" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the story was last updated" }
+      },
+      "required": ["ownerId", "title", "createdAt", "updatedAt"]
+    },
+    "VaultItem": {
+      "title": "Vault Item",
+      "description": "An item in the World Vault (Character, Location, Rule)",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "description": "The ID of the story this item belongs to" },
+        "type": { "type": "string", "enum": ["character", "location", "rule"], "description": "The type of the item" },
+        "name": { "type": "string", "description": "The name of the item" },
+        "description": { "type": "string", "description": "A brief description of the item" },
+        "details": { "type": "string", "description": "Detailed information about the item" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the item was created" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the item was last updated" }
+      },
+      "required": ["storyId", "type", "name", "description", "details", "createdAt", "updatedAt"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "A chapter in a story",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "description": "The ID of the story this chapter belongs to" },
+        "title": { "type": "string", "description": "The title of the chapter" },
+        "content": { "type": "string", "description": "The text content of the chapter" },
+        "order": { "type": "number", "description": "The order of the chapter in the story" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the chapter was created" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the chapter was last updated" }
+      },
+      "required": ["storyId", "title", "content", "order", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message in the Action Chat",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "description": "The ID of the story this message belongs to" },
+        "role": { "type": "string", "enum": ["user", "model"], "description": "The role of the message sender" },
+        "content": { "type": "string", "description": "The text content of the message" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the message was created" }
+      },
+      "required": ["storyId", "role", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles"
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Stores stories created by users"
+    },
+    "/stories/{storyId}/vaultItems/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItem" },
+      "description": "Stores items in the World Vault for a specific story"
+    },
+    "/stories/{storyId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/Chapter" },
+      "description": "Stores chapters for a specific story"
+    },
+    "/stories/{storyId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Stores chat messages for a specific story"
+    }
+  }
+}
